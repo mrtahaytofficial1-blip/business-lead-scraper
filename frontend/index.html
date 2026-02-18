@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Lead Scraper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search-dollar"></i> Business Lead Scraper</h1>
+            <p>Find and export fully verified business leads — with email, phone, address & website.</p>
+        </header>
+
+        <section class="search-section card">
+            <form id="search-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="category">Business Category</label>
+                        <input type="text" id="category" placeholder="e.g. Restaurants, Gyms, Dentists" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="country">Country</label>
+                        <select id="country" required>
+                            <option value="" disabled selected>Select Country</option>
+                            <option value="USA">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Germany">Germany</option>
+                            <option value="France">France</option>
+                            <option value="India">India</option>
+                            <option value="Pakistan">Pakistan</option>
+                            <option value="UAE">UAE</option>
+                            <option value="Saudi Arabia">Saudi Arabia</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="e.g. New York, London" list="city-suggestions"
+                            autocomplete="off" required>
+                        <datalist id="city-suggestions"></datalist>
+                    </div>
+                    <div class="input-group">
+                        <label for="limit">Number of Results: <span id="limit-val">20</span></label>
+                        <input type="range" id="limit" min="10" max="100" step="10" value="20">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="search-btn">
+                    <span class="btn-text">Search Leads</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <section class="results-section card" id="results-card" style="display: none;">
+            <div class="results-header">
+                <h2>Search Results</h2>
+                <button id="download-btn" class="btn btn-success">
+                    <i class="fas fa-file-excel"></i> Download Excel
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Business Name</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th>Website</th>
+                            <th>Email</th>
+                            <th>Opening Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loader-msg">🔍 Searching businesses in the area...</p>
+            <p class="loader-sub">This may take 30–60 seconds as we scrape emails from websites</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

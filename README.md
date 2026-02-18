@@ -1,1 +1,7 @@
-# business-lead-scraper
+fastapi
+uvicorn
+pandas
+openpyxl
+python-multipart
+httpx
+beautifulsoup4
